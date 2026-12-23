@@ -1,0 +1,83 @@
+.errorBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(217, 138, 130, 0.12);
+  border: 1px solid rgba(217, 138, 130, 0.3);
+  font-size: 12.5px;
+  color: var(--sub, #7a8782);
+  animation: fadeUp 0.35s ease both;
+}
+.errorBar svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--warn-text, #b5544a);
+}
+.errorBar span {
+  flex: 1;
+}
+.retry {
+  all: unset;
+  cursor: pointer;
+  color: var(--warn-text, #b5544a);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.retry:focus-visible {
+  outline: 2px solid var(--warn-text, #b5544a);
+  outline-offset: 2px;
+}
+
+.loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  animation: spinnerRotate 0.8s linear infinite;
+}
+
+@keyframes spinnerRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.retry:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

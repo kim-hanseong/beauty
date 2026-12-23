@@ -12,6 +12,20 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+
+    {
+      files: ["**/*.{ts,tsx}"], // 어떤 파일에 적용할지
+      rules: {
+        "no-restricted-syntax": [
+          // ESLint 내장 규칙 이름
+          "error", // 위반하면 에러
+          {
+            selector: "Property[key.name='queryKey'] > ArrayExpression",
+            message: "쿼리 키는 queryKeys 팩토리로만 만드세요.",
+          },
+        ],
+      },
+    },
   ]),
 ]);
 

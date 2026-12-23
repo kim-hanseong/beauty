@@ -1,0 +1,374 @@
+/* 색은 전역 토큰이 있으면 그걸 쓰고, 없으면 기본값을 써요 */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  --c-bg: var(--card-bg, #1a2321);
+  --c-bg-active: var(--card-bg-active, #212e2a);
+  --c-line: var(--card-line, #26302e);
+  --c-line-soft: var(--card-line-soft, #2c3836);
+  --c-text: var(--card-text, #eef3f1);
+  --c-muted: var(--card-muted, #9fb0ab);
+  --c-mint: var(--card-mint, #8fd3b5);
+  --c-mint-line: var(--card-mint-line, #8fc4b0);
+  --c-coral: var(--card-coral, #f0a39a);
+  --c-bar-good: #5f9f86;
+  --c-bar-care: #d98f86;
+  --c-bar-none: #3d4a47;
+
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+  padding: 22px 24px 16px 28px;
+  color: var(--c-text);
+  text-align: left;
+  background: var(--c-bg);
+  border: 1px solid var(--c-line);
+  border-radius: 26px;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease;
+}
+
+/* 왼쪽 상태 띠 */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: var(--c-bar-none);
+  transition: background-color 0.22s ease;
+}
+.card[data-tone="good"]::before {
+  background: var(--c-bar-good);
+}
+.card[data-tone="care"]::before {
+  background: var(--c-bar-care);
+}
+
+/* 호버(마우스) : 살짝만 반응 */
+@media (hover: hover) {
+  .card:not(.cardActive):not(.cardMissed):not(.cardUpcoming):hover {
+    border-color: var(--c-line-soft);
+    transform: translateY(-1px);
+  }
+}
+
+/* 활성: 첫 클릭 */
+.cardActive {
+  background: var(--c-bg-active);
+  border-color: var(--c-mint-line);
+  box-shadow:
+    0 0 0 1px var(--c-mint-line),
+    0 14px 36px rgba(143, 196, 176, 0.2);
+  transform: translateY(-3px);
+}
+.cardActive[data-tone]::before {
+  background: var(--c-mint);
+}
+
+/* 카드 전체를 덮는 클릭 영역 */
+.hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hit:focus-visible {
+  outline: 2px solid var(--c-mint);
+  outline-offset: 3px;
+}
+
+/* ---------- 상단 ---------- */
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.metaLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.weekTag {
+  display: inline-block;
+  padding: 0px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #a6d4c3;
+  background: #243a32;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+.weekTagActive {
+  color: #10201b;
+  background: var(--c-mint);
+}
+.range {
+  font-size: 14px;
+  color: var(--c-muted);
+}
+.currentBadge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--c-mint);
+}
+
+/* 7일 기록 도트 */
+.dayDotsWrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.dayDots {
+  display: flex;
+  gap: 6px;
+}
+.dayDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px #3d4a47;
+}
+.dayDotFilled {
+  background: var(--c-mint);
+  box-shadow: none;
+}
+.dayCount {
+  font-size: 13px;
+  color: var(--c-muted);
+}
+.dayDotsMuted .dayCount {
+  color: #7c8c88;
+}
+
+/* ---------- 헤드라인 / 지표 ---------- */
+.cardHeadline {
+  display: block;
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 700;
+  word-break: keep-all;
+}
+
+.cardHeadlineMuted {
+  font-size: 20px;
+  color: #cfd9d6;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.metricBox {
+  padding: 2px 12px;
+  border: 1px solid var(--c-line-soft);
+  border-radius: 16px;
+  transition: border-color 0.22s ease;
+}
+.cardActive .metricBox {
+  border-color: #3d5550;
+}
+.metricBoxEmpty {
+  border-style: dashed;
+}
+.metricLabel {
+  display: block;
+  font-size: 12px;
+  color: var(--c-muted);
+}
+.metricValueRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin-top: 2px;
+}
+.metricValue {
+  font-size: 20px;
+  font-weight: 700;
+}
+.metricEmpty {
+  color: #5f6f6b;
+}
+.metricUnit {
+  font-size: 13px;
+  color: var(--c-muted);
+}
+.delta {
+  font-size: 12px;
+  color: var(--c-muted);
+}
+.deltaGood {
+  color: var(--c-mint);
+}
+.deltaBad {
+  color: var(--c-coral);
+}
+
+/* ---------- 하단 ---------- */
+.cardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--c-line);
+  font-size: 14px;
+  color: var(--c-muted);
+}
+.cardActive .cardFoot {
+  border-top-color: #3d5550;
+}
+.footCounts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.footCounts span {
+  font-size: 12px;
+}
+.footDivider {
+  font-style: normal;
+}
+.footAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #cfd9d6;
+}
+.reportLinkLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--c-mint);
+}
+.chev {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.22s ease;
+}
+.cardActive .chev {
+  color: var(--c-mint);
+  animation: nudge 1.2s ease-in-out infinite;
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+/* ---------- 평가 못 받은 주 / 아직 안 열린 주 ---------- */
+.cardMissed {
+  background: #141b1a;
+  border-style: dashed;
+}
+.cardUpcoming {
+  background: #111817;
+  opacity: 0.85;
+}
+.cardUpcoming .cardHeadline {
+  margin-bottom: 4px;
+  font-size: 20px;
+  color: #7c8c88;
+}
+.cardUpcoming .weekTag {
+  color: #7c8c88;
+  background: #1d2523;
+}
+.opensOn {
+  font-size: 13px;
+  color: #7c8c88;
+}
+.emptyNote {
+  margin: 0;
+  font-size: 14px;
+  color: #6a7a76;
+}
+.ghostBtn {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #a6d4c3;
+  background: transparent;
+  border: 1px solid #3d5550;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+.ghostBtn:hover {
+  background: rgba(143, 196, 176, 0.1);
+}
+.ghostBtn:focus-visible {
+  outline: 2px solid var(--c-mint);
+  outline-offset: 2px;
+}
+
+/* ---------- 좁은 화면 ---------- */
+@media (max-width: 420px) {
+  .card {
+    padding: 18px 16px 12px 22px;
+    border-radius: 22px;
+  }
+  .cardHeadline {
+    font-size: 18px;
+  }
+  .metricsGrid {
+    gap: 8px;
+  }
+  .metricBox {
+    padding: 8px 10px;
+  }
+  .metricValue {
+    font-size: 18px;
+  }
+  .dayDots {
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .chev,
+  .weekTag {
+    transition: none;
+  }
+  .cardActive {
+    transform: none;
+  }
+  .cardActive .chev {
+    animation: none;
+  }
+}

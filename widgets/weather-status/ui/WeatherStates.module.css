@@ -1,0 +1,254 @@
+.scene {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  border-radius: 26px;
+  padding: 24px 20px 18px;
+  box-sizing: border-box;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  font-family:
+    "Noto Sans KR",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #edf3f0;
+  background: linear-gradient(180deg, #16221d 0%, #101815 55%, #0e1512 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+}
+
+.scene.day.sunny {
+  background: linear-gradient(180deg, #1a2b25 0%, #111b17 60%, #0e1512 100%);
+}
+
+.scene.night {
+  background: linear-gradient(180deg, #15221d 0%, #101815 55%, #0d1411 100%);
+}
+
+/* 상단 날씨 & 해/달 영역 */
+.topRow {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.weatherLeft {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.regionText {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #e6ece9;
+  letter-spacing: -0.02em;
+}
+
+.temperature {
+  font-size: 62px;
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: #f4f8f6;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+}
+
+.recommendTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #c5d1cc;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+.metaChips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.metaChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 12.5px;
+  color: #9ba8a2;
+  font-variant-numeric: tabular-nums;
+}
+
+.metaChip b {
+  color: #e4ebe8;
+  font-weight: 700;
+}
+
+.art {
+  position: relative;
+  width: 112px;
+  height: 104px;
+  flex-shrink: 0;
+}
+
+.celestial {
+  position: absolute;
+  right: -4px;
+  width: 104px;
+  height: 96px;
+  transition:
+    top 0.35s ease,
+    transform 0.35s ease;
+}
+
+.celestial svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cloud {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 112px;
+  height: 64px;
+}
+
+/* 오늘의 한마디 섹션 */
+.storySection {
+  position: relative;
+  z-index: 2;
+}
+
+.storyHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.storyTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #dfe7e3;
+  letter-spacing: -0.01em;
+}
+
+.storyCounter {
+  font-size: 13px;
+  font-weight: 500;
+  color: #889690;
+  font-variant-numeric: tabular-nums;
+}
+
+.progressTrack {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.progressSeg {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background-color 0.2s ease;
+}
+
+.progressSegActive {
+  background: #84d3ab;
+}
+
+/* 대화 말풍선 + 캐릭터 */
+.dialogueArea {
+  position: relative;
+  min-height: 215px;
+}
+
+.linesCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lineBubble {
+  padding: 13px 15px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  word-break: keep-all;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.lineBubbleDim {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: #9ba8a2;
+}
+
+.lineBubbleFocused {
+  background: rgba(65, 118, 93, 0.24);
+  border: 1.5px solid rgba(132, 211, 171, 0.65);
+  color: #f0f6f3;
+  font-weight: 600;
+}
+
+.characterDock {
+  right: -14px;
+  bottom: -18px;
+  pointer-events: none;
+}
+
+.progressSeg {
+  position: relative;
+  overflow: hidden;
+  /* 기존 트랙/세그먼트 크기·배경 스타일 유지 */
+}
+
+.progressSegDone {
+  /* 이미 지나간 구간 채움 색상 */
+  background: currentColor;
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: currentColor;
+  animation-name: fillGauge10s;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes fillGauge10s {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressFill {
+    animation: none;
+    width: 100%;
+  }
+}

@@ -1,0 +1,222 @@
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.page {
+  padding: 28px 20px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.pageTitle {
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+
+.pageDesc {
+  color: var(--sub);
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+
+.btn {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid #3a4b45;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.skeleton {
+  height: 64px;
+  border-radius: 12px;
+  background: #171d1b;
+  margin-top: 12px;
+}
+
+.dim {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+
+.dimOn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sheet {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  width: min(100%, 480px);
+  background: var(--card);
+  color: var(--text);
+  z-index: 99999;
+  border: 1px solid #2c3a35;
+  border-bottom: 0;
+  border-radius: 28px 28px 0 0;
+  padding: 12px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 110%);
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1);
+  max-height: 88%;
+  overflow: auto;
+  cursor: pointer;
+}
+
+.sheet.peek {
+  transform: translate(-50%, calc(100% - 128px));
+  animation: bob 2.2s ease-in-out infinite;
+}
+
+.sheet.open {
+  transform: translate(-50%, 0);
+  cursor: default;
+  animation: none;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+.handle {
+  width: 44px;
+  height: 5px;
+  border-radius: 3px;
+  background: #46544f;
+  margin: 0 auto 14px;
+}
+
+.peek .handle {
+  animation: grip 2.2s ease-in-out infinite;
+}
+
+@keyframes grip {
+  0%,
+  100% {
+    background: #46544f;
+  }
+  50% {
+    background: var(--line);
+  }
+}
+
+.head {
+  position: relative;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.peek .head::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 18px;
+  border: 2px solid var(--line);
+  animation: ring 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.045, 1.2);
+    opacity: 0;
+  }
+}
+
+.hint {
+  display: none;
+  margin-top: 10px;
+  text-align: center;
+  color: var(--sub, #7a8782);
+
+  font-size: 13px;
+}
+
+.peek .hint {
+  display: block;
+}
+
+.close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #33433d;
+  background: #222d29;
+  color: var(--sub);
+  font-size: 18px;
+  cursor: pointer;
+  display: none;
+}
+
+.open .close {
+  display: block;
+}
+
+.body {
+  margin-top: 14px;
+  display: none;
+}
+
+.open .body {
+  display: block;
+}
+
+.row {
+  background: #141b19;
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 10px;
+}
+
+.row b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.row span {
+  color: var(--sub);
+  font-size: 14px;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--line);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet.peek,
+  .peek .handle,
+  .peek .head::after {
+    animation: none;
+  }
+  .sheet {
+    transition: none;
+  }
+}

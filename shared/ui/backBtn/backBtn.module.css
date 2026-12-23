@@ -1,0 +1,18 @@
+.backBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid #222c26;
+  background-color: #141a17;
+  color: #f3f6f4;
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.backBtn:hover {
+  border-color: #3b594d;
+}

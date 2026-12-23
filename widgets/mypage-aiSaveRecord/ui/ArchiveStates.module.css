@@ -1,0 +1,356 @@
+.container {
+  min-height: 100vh;
+  background-color: #0d1210;
+  color: #f3f6f4;
+  padding: 20px 16px 32px;
+  box-sizing: border-box;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo",
+    sans-serif;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.monthButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid #26312c;
+  background-color: #17201c;
+  color: #e6ece9;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.monthButtonLoading {
+  border-color: #2f5b4a;
+  color: #cfece0;
+}
+
+.chevron {
+  color: #9aa8a1;
+  font-size: 12px;
+}
+
+/* 스피너 */
+.spinnerRing,
+.spinnerRingDark,
+.spinnerRingCoral {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  animation: spin 0.8s linear infinite;
+}
+
+.spinnerRing {
+  border-top-color: #63c59e;
+  border-right-color: rgba(99, 197, 158, 0.35);
+}
+
+.spinnerRingDark {
+  border-top-color: #0d1210;
+  border-right-color: rgba(13, 18, 16, 0.25);
+}
+
+.spinnerRingCoral {
+  border-top-color: #f4a498;
+  border-right-color: rgba(244, 164, 152, 0.35);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 월 바꾸는 중: 흐린 목록 + 중앙 토스트 */
+.dimmedListWrap {
+  position: relative;
+}
+
+.cardListDimmed {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  opacity: 0.32;
+  filter: blur(0.6px);
+  pointer-events: none;
+}
+
+.centerToast {
+  position: fixed;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background-color: #161d1a;
+  border: 1px solid #2b3832;
+  color: #eef3f0;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+}
+
+.toastAvatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 카드 공통 */
+.cardList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.reportCard {
+  background-color: #161d1a;
+  border: 1px solid #212b26;
+  border-radius: 22px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mintBadge {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: rgba(99, 197, 158, 0.16);
+  color: #79d4b0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.progressMeta {
+  font-size: 12px;
+  color: #8c9892;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.metricBox {
+  background-color: #111715;
+  border: 1px solid #1f2824;
+  border-radius: 14px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metricLabel {
+  font-size: 11px;
+  color: #8c9892;
+}
+
+.metricValue {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f3f6f4;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #8c9892;
+}
+
+/* 목록 불러오기 실패 */
+.errorPanel {
+  margin-top: 28px;
+  background-color: #161d1a;
+  border: 1px solid #222c27;
+  border-radius: 26px;
+  padding: 36px 22px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.speechRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatarWrap {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background-color: #f6e7cb;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarFallback {
+  font-size: 30px;
+}
+
+.speechBubble {
+  background-color: #1e2623;
+  border: 1px solid #2d3833;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-radius: 18px;
+}
+
+.errorDesc {
+  margin: 0;
+  font-size: 13px;
+  color: #9aa8a1;
+  text-align: center;
+}
+
+.primaryRetryBtn {
+  width: 100%;
+  max-width: 280px;
+  height: 46px;
+  border: none;
+  border-radius: 14px;
+  background-color: #ffffff;
+  color: #0d1210;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.primaryRetryBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.supportLink {
+  border: none;
+  background: none;
+  color: #8c9892;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* 월 바꾸기 실패: 코랄 배너 */
+.coralBanner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: 20px;
+  background-color: #36211e;
+  border: 1px solid #5a342f;
+}
+
+.alertIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #f49b8d;
+  color: #f49b8d;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.coralBannerText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.coralBannerText strong {
+  font-size: 14px;
+  color: #ffe8e4;
+}
+
+.coralBannerText span {
+  font-size: 12px;
+  color: #d6a9a2;
+}
+
+.coralRetryBtn {
+  min-width: 76px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid #6c433d;
+  background-color: #4a2c28;
+  color: #ffe8e4;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.coralRetryBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}

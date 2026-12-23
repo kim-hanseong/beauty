@@ -1,0 +1,391 @@
+/* 로딩 */
+.sk {
+  background: linear-gradient(
+    90deg,
+    var(--sk, #e9eeec),
+    var(--sk2, #f5f8f7),
+    var(--sk, #e9eeec)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.title {
+  width: 84px;
+  height: 14px;
+  margin: 0 2px 12px;
+}
+
+.cards {
+  display: grid;
+  gap: 10px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  min-height: 68px; /* 접힌 피부 타입 카드 높이 */
+  border: 1.5px solid var(--line, #e3e9e6);
+  border-radius: 18px;
+  background: var(--card, #fff);
+}
+
+.dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.lines {
+  display: grid;
+  gap: 8px;
+}
+
+.l1 {
+  width: 34%;
+  height: 14px;
+}
+.l2 {
+  width: 70%;
+  height: 11px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip {
+  height: 34px;
+  border-radius: 20px;
+}
+
+/* 에러 */
+.wrap {
+  display: flex;
+  align-items: center;
+  margin: 24px 0;
+}
+.err {
+  min-width: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 56px 12px 24px;
+}
+
+.icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--card, #fff);
+  border: 1px solid var(--line, #e3e9e6);
+  color: var(--sub, #7a8782);
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+
+.icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.etitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink, #1d2623);
+}
+
+.edesc {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--sub, #7a8782);
+}
+
+.retry {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 100%;
+  max-width: 280px;
+  margin-top: 24px;
+  padding: 14px;
+  text-align: center;
+  border-radius: 14px;
+  background: var(--ink, #1d2623);
+  color: var(--bg, #f5f7f6);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.retry:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.back {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  margin-top: 4px;
+  padding: 12px;
+  font-size: 13px;
+  color: var(--sub, #7a8782);
+}
+
+.retry:focus-visible,
+.back:focus-visible {
+  outline: 2px solid var(--accent, #5f8f7e);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk {
+    animation: none;
+  }
+}
+/* 로딩 */
+.sk {
+  background: linear-gradient(
+    90deg,
+    var(--sk, #e9eeec),
+    var(--sk2, #f5f8f7),
+    var(--sk, #e9eeec)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.title {
+  width: 84px;
+  height: 14px;
+  margin: 0 2px 12px;
+}
+
+.cards {
+  display: grid;
+  gap: 10px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  min-height: 68px; /* 접힌 피부 타입 카드 높이 */
+  border: 1.5px solid var(--line, #e3e9e6);
+  border-radius: 18px;
+  background: var(--card, #fff);
+}
+
+.dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.lines {
+  display: grid;
+  gap: 8px;
+}
+
+.l1 {
+  width: 34%;
+  height: 14px;
+}
+.l2 {
+  width: 70%;
+  height: 11px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip {
+  height: 34px;
+  border-radius: 20px;
+}
+
+/* 에러 */
+.err {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 56px 12px 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+.icon {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--card, #fff);
+  border: 1px solid var(--line, #e3e9e6);
+  color: var(--sub, #7a8782);
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+  /* 1) 톡 하고 나타남 */
+  animation: iconIn 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+/* 3) 숨 쉬듯 퍼지는 은은한 파동 */
+.icon::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+  animation: ripple 2.6s ease-out 1.2s infinite;
+}
+
+.icon svg {
+  width: 22px;
+  height: 22px;
+  /* 2) 등장 직후 한 번 흔들림 */
+  transform-origin: 50% 20%;
+  animation: wobble 0.7s ease-in-out 0.45s both;
+}
+
+@keyframes iconIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-14deg);
+  }
+  40% {
+    transform: rotate(11deg);
+  }
+  60% {
+    transform: rotate(-7deg);
+  }
+  80% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70%,
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.etitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink, #1d2623);
+}
+
+.edesc {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--sub, #7a8782);
+}
+
+.retry {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 100%;
+  max-width: 280px;
+  margin-top: 24px;
+  padding: 14px;
+  text-align: center;
+  border-radius: 14px;
+  background: var(--ink, #1d2623);
+  color: var(--bg, #f5f7f6);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.retry:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.back {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  margin-top: 4px;
+  padding: 12px;
+  font-size: 13px;
+  color: var(--sub, #7a8782);
+}
+
+.retry:focus-visible,
+.back:focus-visible {
+  outline: 2px solid var(--accent, #5f8f7e);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk {
+    animation: none;
+  }
+  .icon,
+  .icon svg {
+    animation: none;
+  }
+  .icon::after {
+    display: none;
+  }
+}

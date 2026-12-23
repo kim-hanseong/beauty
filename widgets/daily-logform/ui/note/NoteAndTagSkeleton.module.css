@@ -1,0 +1,64 @@
+.card {
+  background: var(--card, #fff);
+  border: 1px solid var(--line, #e3e9e6);
+  border-radius: 20px;
+  padding: 18px;
+  margin-bottom: 12px;
+}
+
+.lb {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 700;
+  font-size: 14.5px;
+  margin-bottom: 12px;
+  color: var(--ink, #1d2623);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sk {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--sk1, #e9eeec) 25%,
+    var(--sk2, #f6f8f7) 50%,
+    var(--sk1, #e9eeec) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk {
+    animation: none;
+  }
+}
+
+/* 태그 칩 스켈레톤 (원래 chipLabel 모양 유지) */
+.skChip {
+  height: 35px; /* padding 8px + font 13px 기준 높이 */
+  border-radius: 20px;
+}
+
+/* 텍스트 영역 스켈레톤 */
+.skTextarea {
+  width: 100%;
+  min-height: 92px;
+  border-radius: 12px;
+}

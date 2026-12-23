@@ -1,0 +1,154 @@
+/* 로딩 */
+.skeletonRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--line, #e3e9e6);
+  border-radius: 12px;
+  margin-bottom: 6px;
+}
+.skeletonNum,
+.skeletonBar {
+  background: linear-gradient(
+    90deg,
+    var(--bg, #f5f7f6) 25%,
+    var(--line, #e3e9e6) 50%,
+    var(--bg, #f5f7f6) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+.skeletonNum {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex: none;
+}
+.skeletonBar {
+  height: 12px;
+  border-radius: 6px;
+}
+.skeletonRow:nth-child(1) .skeletonBar {
+  width: 46%;
+}
+.skeletonRow:nth-child(2) .skeletonBar {
+  width: 34%;
+}
+.skeletonRow:nth-child(3) .skeletonBar {
+  width: 52%;
+}
+.skeletonRow:nth-child(4) .skeletonBar {
+  width: 28%;
+}
+.skeletonCount {
+  width: 84px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--line, #e3e9e6);
+  opacity: 0.6;
+}
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeletonNum,
+  .skeletonBar {
+    animation: none;
+  }
+}
+
+/* 비어있음 */
+.emptyBox {
+  border: 1.5px dashed var(--line, #e3e9e6);
+  border-radius: 16px;
+  padding: 26px 16px 22px;
+  text-align: center;
+}
+.emptyIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--soft, #e4efea);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+}
+.emptyIcon svg {
+  width: 22px;
+  height: 22px;
+}
+.emptyTitle {
+  font-weight: 500;
+  font-size: 14px;
+}
+.emptyDesc {
+  font-size: 12.5px;
+  color: var(--sub, #7a8782);
+  margin-top: 3px;
+}
+.emptyBtn {
+  all: unset;
+  cursor: pointer;
+  display: inline-block;
+  margin-top: 16px;
+  padding: 9px 18px;
+  border-radius: 20px;
+  background: var(--ink, #1d2623);
+  color: var(--bg, #f5f7f6);
+  font-size: 13px;
+  font-weight: 500;
+}
+.emptyBtn:focus-visible {
+  outline: 2px solid var(--accent, #5f8f7e);
+  outline-offset: 2px;
+}
+.errorBox {
+  background: var(--warnSoft, #fbeeec);
+  border-radius: 16px;
+  padding: 24px 16px 20px;
+  text-align: center;
+}
+.errorIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--card, #fff);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+}
+.errorIcon svg {
+  width: 22px;
+  height: 22px;
+}
+.errorTitle {
+  font-weight: 500;
+  font-size: 14px;
+}
+.errorDesc {
+  font-size: 12.5px;
+  color: var(--sub, #7a8782);
+  margin-top: 3px;
+}
+.errorBtn {
+  all: unset;
+  cursor: pointer;
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 1px solid var(--warn, #c9695f);
+  color: var(--warn, #c9695f);
+  font-size: 13px;
+  font-weight: 500;
+}
+.errorBtn:focus-visible {
+  outline: 2px solid var(--warn, #c9695f);
+  outline-offset: 2px;
+}

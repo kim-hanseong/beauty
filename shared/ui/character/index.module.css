@@ -1,0 +1,279 @@
+.wrap {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* 위치: 화살표 방향의 화면 가장자리 */
+.up {
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  left: 50%;
+  margin-left: calc(var(--size, 84px) / -2);
+}
+.down {
+  bottom: 14px;
+  left: 50%;
+}
+.left {
+  left: 14px;
+  top: 50%;
+}
+.right {
+  right: 14px;
+  top: 50%;
+}
+
+.indicator {
+  --red: #ff3b3b;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  /* 등장 시작 위치 (화면 바깥쪽) */
+  --fx: 0px;
+  --fy: -150px;
+}
+.down .indicator {
+  --fx: 0px;
+  --fy: 150px;
+}
+.left .indicator {
+  --fx: -150px;
+  --fy: 0px;
+}
+.right .indicator {
+  --fx: 150px;
+  --fy: 0px;
+}
+
+.in {
+  animation: popIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.out {
+  animation: popOut 0.4s cubic-bezier(0.55, 0, 1, 0.45) both;
+}
+
+/* 빨간 링 + 캐릭터 */
+.ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #f1ece4 70%);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.85),
+    0 6px 18px rgba(0, 0, 0, 0.45),
+    0 0 22px rgba(255, 59, 59, 0.45);
+  /* animation: wobble 0.9s ease-in-out 0.5s 2; */
+}
+
+/* 화살표: 바깥쪽을 가리키는 삼각형 (orbit이 방향만큼 회전) */
+.orbit {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--angle));
+}
+.pointer {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  margin-left: -13px;
+  width: 0;
+  height: 0;
+  border-left: 13px solid transparent;
+  border-right: 13px solid transparent;
+  border-bottom: 22px solid #fff;
+  /* filter: drop-shadow(0 0 6px rgba(255, 59, 59, 0.6)); */
+  animation: bob 0.7s ease-in-out infinite;
+}
+
+@keyframes popIn {
+  0% {
+    transform: translate(var(--fx), var(--fy)) scale(0.4) rotate(-14deg);
+    opacity: 0;
+  }
+  55% {
+    transform: translate(calc(var(--fx) * -0.08), calc(var(--fy) * -0.08))
+      scale(1.14) rotate(5deg);
+    opacity: 1;
+  }
+  78% {
+    transform: translate(0, 0) scale(0.95) rotate(-2deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+@keyframes popOut {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--fx), var(--fy)) scale(0.5) rotate(8deg);
+    opacity: 0;
+  }
+}
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-6deg) scale(1.04);
+  }
+  75% {
+    transform: rotate(6deg) scale(1.04);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .in,
+  .out,
+  .ring,
+  .pointer,
+  .ping,
+  .ping2 {
+    animation: none;
+  }
+  .in {
+    opacity: 1;
+  }
+}
+/* ---------- 말풍선 ---------- */
+.indicator {
+  --bubble-bg: #1b2622;
+  --bubble-line: #8fc4ad; /* 앱의 민트 포인트 */
+}
+
+.bubble {
+  position: absolute;
+  z-index: 1;
+  width: max-content;
+  max-width: min(240px, calc(100vw - 32px));
+  padding: 10px 16px;
+  border-radius: 18px;
+  background: var(--bubble-bg);
+  border: 1.5px solid var(--bubble-line);
+  color: #f2f6f4;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+  word-break: keep-all; /* 한글이 단어 단위로 줄바꿈되게 */
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(143, 196, 173, 0.12);
+  animation: bubblePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s both;
+}
+.bubble p {
+  margin: 0;
+}
+
+/* 방향별 위치: 캐릭터 기준으로 안쪽(화면 중앙 쪽)에 붙음 */
+.up .bubble {
+  top: calc(100% + 16px);
+  left: 50%;
+  --tx: -50%;
+  --ty: 0;
+  transform-origin: 50% -8px;
+}
+.down .bubble {
+  bottom: calc(100% + 16px);
+  left: 50%;
+  --tx: -50%;
+  --ty: 0;
+  transform-origin: 50% calc(100% + 8px);
+}
+.left .bubble {
+  left: calc(100% + 16px);
+  top: 50%;
+  --tx: 0;
+  --ty: -50%;
+  transform-origin: -8px 50%;
+}
+.right .bubble {
+  right: calc(100% + 16px);
+  top: 50%;
+  --tx: 0;
+  --ty: -50%;
+  transform-origin: calc(100% + 8px) 50%;
+}
+
+/* 꼬리: 회전한 정사각형에서 바깥 두 변만 테두리 */
+.tail {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--bubble-bg);
+  border: 1.5px solid var(--bubble-line);
+  transform: rotate(45deg);
+}
+.up .tail {
+  top: -7px;
+  left: 50%;
+  margin-left: -6px;
+  border-right: none;
+  border-bottom: none;
+}
+.down .tail {
+  bottom: -7px;
+  left: 50%;
+  margin-left: -6px;
+  border-left: none;
+  border-top: none;
+}
+.left .tail {
+  left: -7px;
+  top: 50%;
+  margin-top: -6px;
+  border-top: none;
+  border-right: none;
+}
+.right .tail {
+  right: -7px;
+  top: 50%;
+  margin-top: -6px;
+  border-left: none;
+  border-bottom: none;
+}
+
+@keyframes bubblePop {
+  0% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(var(--tx), var(--ty)) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    animation: none;
+    transform: translate(var(--tx), var(--ty));
+  }
+}

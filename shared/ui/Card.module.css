@@ -1,0 +1,10 @@
+.card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 12px;
+  max-width: 430px;
+  min-width: 430px;
+}

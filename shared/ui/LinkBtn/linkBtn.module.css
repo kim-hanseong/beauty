@@ -1,0 +1,45 @@
+.routineLinkBtn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border-color: var(--accent);
+  background: var(--soft);
+  color: var(--accent);
+
+  text-decoration: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.12s ease;
+}
+
+.routineLinkBtn:hover:not(.disabled):not(:disabled) {
+  border-color: var(--bg);
+  background: var(--soft);
+  color: var(--accent);
+}
+
+.routineLinkBtn:active:not(.disabled):not(:disabled) {
+  transform: scale(0.98);
+}
+
+.routineLinkBtn:focus-visible {
+  outline: 2px solid var(--bg);
+  outline-offset: 2px;
+}
+
+.routineLinkBtn.disabled,
+.routineLinkBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}

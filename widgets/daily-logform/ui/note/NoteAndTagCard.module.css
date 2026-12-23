@@ -1,0 +1,130 @@
+.card {
+  background: var(--card, #fff);
+  border: 1px solid var(--line, #e3e9e6);
+  border-radius: 20px;
+  padding: 18px;
+  margin-bottom: 12px;
+}
+
+.cardLabel,
+.lb {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 700;
+  font-size: 14.5px;
+  margin-bottom: 12px;
+  color: var(--ink, #1d2623);
+}
+
+.lb em,
+.cardLabel em {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--sub, #7a8782);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap; /* 넘치면 다음 줄로 내림 */
+  gap: 2px;
+  justify-content: space-between;
+
+  /* margin-bottom: 10px; */
+  margin: 4px 0;
+}
+.big {
+  font-size: 30px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--ink, #1d2623);
+}
+.segLabel,
+.chipLabel {
+  width: 100px;
+  text-align: center;
+  padding: 11px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.3s;
+}
+.hiddenInput {
+  opacity: 0;
+  pointer-events: none;
+}
+.chipLabel {
+  flex: 0 0 auto; /* 찌그러지거나 한 줄에 맞춰 축소되지 않게 고정 */
+  white-space: nowrap; /* "색소침착" 같은 단어가 칩 안에서 쪼개지지 않게 유지 */
+  padding: 8px 12px;
+  border-radius: 999px;
+  margin: 5px 0;
+}
+.hiddenInput:checked + .segLabel,
+.hiddenInput:checked + .chipLabel {
+  width: 100px;
+  background: var(--soft);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.hiddenInput:focus-visible + .segLabel,
+.hiddenInput:focus-visible + .chipLabel {
+  width: 100px;
+
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chipLabel {
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+.textInput,
+.textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 11px 13px;
+  box-sizing: border-box;
+}
+.textInput:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.saveButton {
+  width: 100px;
+  text-align: center;
+  padding: 11px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.3s;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 13px;
+}

@@ -1,0 +1,46 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink, #374151);
+}
+
+.counter {
+  font-size: 12px;
+  color: var(--sub, #9ca3af);
+}
+
+.textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 12px;
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 12px;
+  background-color: var(--bg, #f7f9f8);
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink, #1f2937);
+  box-sizing: border-box;
+  resize: vertical;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.textarea::placeholder {
+  color: var(--sub, #9ca3af);
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--accent, #10b981);
+  background-color: var(--card, #ffffff);
+}

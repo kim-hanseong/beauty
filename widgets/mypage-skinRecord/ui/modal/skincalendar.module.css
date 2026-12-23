@@ -1,0 +1,279 @@
+.container {
+  width: 100%;
+  max-width: 430px;
+  background-color: var(--card, #fff);
+  border: 1px solid var(--line, #e3e9e6);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+  padding: 20px;
+  color: var(--ink, #1d2623);
+  animation: modalIn 0.22s ease-out both;
+}
+
+/* 기본(PC): 430px */
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(470px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(400px);
+  }
+}
+
+/* 모바일: 270px */
+@media (max-width: 768px) {
+  @keyframes modalIn {
+    from {
+      opacity: 0;
+      transform: translateY(450px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(180px);
+    }
+  }
+}
+.subtitle {
+  display: flex;
+  justify-content: center;
+  font-size: 12px;
+  margin: 4px 0;
+  color: var(--sub, #7a8782);
+}
+
+.grab {
+  width: 38px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line, #e3e9e6);
+  margin: 0 auto 14px;
+}
+
+.sec {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.sec h2 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.navBtn {
+  all: unset;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: var(--sub, #7a8782);
+  border-radius: 50%;
+  transition: background-color 0.15s ease;
+}
+
+.navBtn:hover {
+  background: var(--soft, #e4efea);
+}
+
+.navSpacer {
+  width: 30px;
+  height: 30px;
+}
+
+.dowHeader {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--sub, #7a8782);
+  margin-bottom: 8px;
+}
+
+.calContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 296px; /* 5~6주 전환 시 높이 축소/덜컹거림 방지 */
+}
+
+.weekRow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.emptyCell {
+  aspect-ratio: 1;
+}
+
+.calBtn {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink, #1d2623);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.calBtn.sel {
+  color: #fff;
+  font-weight: 700;
+}
+
+.calBtn.fut {
+  opacity: 0.28;
+  cursor: default;
+}
+
+/* 1단계: 달 이동 후 칸이 순서대로 부드럽게 안착 */
+.isSettled .calBtn:not(.fut) {
+  animation: cellStepIn 0.24s ease-out both;
+  animation-delay: calc(var(--i, 0) * 10ms);
+}
+
+@keyframes cellStepIn {
+  from {
+    opacity: 0.35;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2단계: 칸 안착이 끝난 뒤 도트가 은은하게 등장 */
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.dOk {
+  background: var(--ok, #5f8f7e);
+}
+
+.dMid {
+  background: var(--mid, #d8b858);
+}
+
+.dWarn {
+  background: var(--warn, #d98a82);
+}
+
+.sel .dot {
+  background: #fff;
+}
+
+.dotLoading {
+  background: var(--sub, #7a8782);
+}
+
+.isLoading .dotLoading {
+  animation: dotBreathe 1.4s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+
+@keyframes dotBreathe {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+.isSettled .dotAppear {
+  animation: dotStepIn 0.22s ease-out both;
+  animation-delay: calc(140ms + var(--i, 0) * 12ms);
+}
+
+@keyframes dotStepIn {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.errorBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(217, 138, 130, 0.12);
+  border: 1px solid rgba(217, 138, 130, 0.3);
+  font-size: 12.5px;
+  color: var(--sub, #7a8782);
+}
+
+.retry {
+  all: unset;
+  cursor: pointer;
+  color: #b5544a;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container,
+  .isSettled .calBtn,
+  .isLoading .dotLoading,
+  .isSettled .dotAppear {
+    animation: none !important;
+  }
+}
+.calBtn.unrecorded {
+  color: var(--sub, #7a8782);
+}
+
+.calBtn.unrecorded:hover:not(:disabled):not(.sel) {
+  background-color: var(--line, #e3e9e6);
+}
+
+.calBtn.unrecorded.sel {
+  color: #fff;
+}
+.saveButton {
+  width: 100%;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.3s;
+  padding: 12px 16px;
+  font-size: 13px;
+  background: var(--soft);
+  color: var(--ink);
+  border-color: var(--accent);
+}

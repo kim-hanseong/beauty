@@ -1,0 +1,468 @@
+.sheet {
+  background: #141b18;
+  color: #edf3ef;
+  border-radius: 24px 24px 0 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 92vh;
+  overflow: hidden;
+  animation: modalIn 0.22s ease-out both;
+}
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(470px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(100px);
+  }
+}
+
+.handleWrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px 14px;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.closeBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d6e0db;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scrollBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  max-width: 450px;
+}
+
+.scrollBody::-webkit-scrollbar {
+  display: none;
+}
+
+/* 14일 안내 배너 */
+.infoBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #1a2924;
+  border: 1px solid rgba(158, 217, 193, 0.18);
+}
+
+.infoIcon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(158, 217, 193, 0.2);
+  color: #9ed9c1;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.infoText {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #c2d4cc;
+}
+
+.infoText strong {
+  color: #a8e4ca;
+}
+
+/* 검색 입력 */
+.searchBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  font-size: 13px;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 12px 14px 12px 38px;
+  border-radius: 14px;
+  background: #101513;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f1f5f3;
+  font-size: 13.5px;
+  outline: none;
+}
+
+.searchInput:focus {
+  border-color: rgba(158, 217, 193, 0.45);
+}
+
+/* 카테고리 칩 */
+.categoryBar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.categoryBar::-webkit-scrollbar {
+  display: none;
+}
+
+.categoryChip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #1b221f;
+  color: #9aa8a2;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.categoryChipActive {
+  background: #f0f5f2;
+  border-color: #f0f5f2;
+  color: #101614;
+}
+
+/* 섹션 */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionTitle {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #e3ece7;
+}
+
+.sectionTitleMuted {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #9ba9a3;
+}
+
+.sectionSort,
+.sectionHint {
+  font-size: 12px;
+  color: #798781;
+}
+
+.cardList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 선택 가능 카드 */
+.eligibleCard {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 18px;
+  background: #19211e;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.eligibleCardSelected {
+  background: #1b2c25;
+  border-color: rgba(158, 217, 193, 0.55);
+}
+
+.thumbBox,
+.thumbBoxMuted {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.thumbBox {
+  background: #23332d;
+  color: #8ab8a5;
+}
+
+.thumbBoxMuted {
+  background: #171d1b;
+  color: #56635d;
+}
+
+.thumbBox svg,
+.thumbBoxMuted svg {
+  width: 24px;
+  height: 24px;
+}
+
+.cardInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cardCategory {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #7cc4a6;
+}
+
+.cardName {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f3f7f5;
+}
+
+.cardMeta {
+  font-size: 12px;
+  color: #889791;
+}
+
+.radioCircle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.radioCircleSelected {
+  border-color: #9ed9c1;
+}
+
+.radioDot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #9ed9c1;
+}
+
+/* 14일 미만 잠금 섹션 */
+.encourageRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.encourageAvatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f0d3a0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.encourageText {
+  font-size: 12px;
+  color: #8c9b94;
+}
+
+.lockedCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 18px;
+  background: #141a18;
+  border: 1px dashed rgba(255, 255, 255, 0.07);
+  opacity: 0.78;
+}
+
+.lockedInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lockedCategory {
+  font-size: 11.5px;
+  color: #6f7d77;
+}
+
+.lockedName {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #9aa8a2;
+}
+
+.progressWrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: #232c28;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: #6c877c;
+}
+
+.progressCount {
+  font-size: 11.5px;
+  color: #7f8e88;
+  flex-shrink: 0;
+}
+
+.availableText {
+  font-size: 11.5px;
+  color: #9f8a62;
+}
+
+.lockIcon {
+  font-size: 14px;
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+/* 하단 버튼 */
+.footer {
+  padding: 12px 20px 22px;
+  background: #141b18;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.confirmBtn {
+  width: 100%;
+  height: 50px;
+  border-radius: 16px;
+  border: none;
+  background: #eef3f0;
+  color: #101614;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.confirmBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.thumbImgMuted {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  opacity: 0.55;
+}
+
+.lockSvg {
+  width: 18px;
+  height: 18px;
+  color: #7c8b85;
+}
+
+.emptyBox {
+  padding: 20px 16px;
+  border-radius: 16px;
+  background: #171f1c;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.emptyTitle {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #cfd9d4;
+}
+
+.emptyDesc {
+  margin: 0;
+  font-size: 12px;
+  color: #7e8d87;
+}

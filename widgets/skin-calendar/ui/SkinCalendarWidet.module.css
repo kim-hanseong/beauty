@@ -1,0 +1,484 @@
+.calBtn.ok {
+  background: color-mix(in srgb, var(--ok, #4f8f75) 28%, transparent);
+  color: #7fd1ae;
+}
+
+.calBtn.mid {
+  background: color-mix(in srgb, var(--mid, #b39a45) 30%, transparent);
+  color: #e0c565;
+}
+
+.calBtn.warn {
+  background: color-mix(in srgb, var(--warn, #b86f67) 30%, transparent);
+  color: #ec9d94;
+}
+
+/* 2. 오늘 날짜 테두리 */
+.calBtn.today {
+  box-shadow: inset 0 0 0 1.5px var(--accent, #86b8a5);
+}
+.sec {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.sec h2 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.navBtn {
+  all: unset;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: var(--sub);
+  border-radius: 50%;
+  transition: background-color 0.15s;
+}
+
+.navBtn:hover {
+  background: var(--soft);
+}
+
+.dowHeader {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--sub);
+  margin-bottom: 8px;
+}
+
+.calContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 주 단위 보더 묶음 레아아웃 */
+.weekRow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 4px;
+  background: var(--card);
+  gap: 1px;
+}
+
+.emptyCell {
+  aspect-ratio: 1;
+}
+
+.calBtn {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background-color 0.15s,
+    transform 0.15s;
+}
+
+.calBtn:hover:not(.fut) {
+  background: var(--soft);
+}
+
+.calBtn.today {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.calBtn.sel {
+  /* background: var(--accent); */
+  background: var(--accent, #5f8f7e) !important;
+  box-shadow: 0 5px 14px
+    color-mix(in srgb, var(--accent, #5f8f7e) 45%, transparent);
+  color: #fff;
+  font-weight: 700;
+  transform: scale(1.06);
+  z-index: 2;
+}
+.sel::after {
+  background: #fff !important;
+}
+.calBtn.fut {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* 오늘 날짜 */
+.today {
+  box-shadow: inset 0 0 0 1.5px var(--accent, #5f8f7e);
+}
+.dot {
+  bottom: 6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+}
+
+.good {
+  background: var(--ok);
+}
+.ok2 {
+  background: var(--mid);
+}
+.bad {
+  background: var(--warn);
+}
+
+.sel .dot {
+  background: #fff;
+}
+
+/* 로딩 애니메이션: 도트 순서대로 깜빡임 */
+.dotLoading {
+  background: var(--line);
+  animation: dotPulse 1.2s ease-in-out infinite;
+}
+
+/* 기본 날짜 버튼 스타일 */
+.calBtn {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  transition:
+    background-color 0.15s,
+    transform 0.15s;
+}
+
+.calBtn:hover:not(.fut):not(.sel) {
+  background-color: var(--soft, #e4efea);
+}
+
+.calBtn:focus-visible {
+  outline: 2px solid var(--accent, #5f8f7e);
+}
+
+/* 오늘 날짜 테두리 */
+.calBtn.today {
+  box-shadow: inset 0 0 0 1.5px var(--accent, #5f8f7e);
+}
+
+/* 🎯 클릭(선택)된 날짜 (.sel) - 확실하게 유지되도록 스타일 강제 적용 */
+.calBtn.sel {
+  background-color: #5f8f7e !important; /* 포인트 그린 색상 */
+  color: #ffffff !important; /* 글자색 흰색 */
+  font-weight: 700 !important;
+  transform: scale(1.06); /* 살짝 커지는 효과 */
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(95, 143, 126, 0.4);
+}
+
+/* 미래 날짜 비활성화 */
+.calBtn.fut {
+  opacity: 0.3;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* 선택된 날짜 안의 도트 색상 */
+.sel .dot {
+  background-color: #ffffff !important;
+}
+
+@keyframes dotPulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* 로딩 후: 도트 팝업 등장 애니메이션 */
+.dotIn {
+  animation: dotPop 0.3s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+@keyframes dotPop {
+  from {
+    transform: scale(0.9); /* 0에서 시작하지 않고 70% 크기에서 부드럽게 커짐 */
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 데이터 도착: 앞으로 튀어나왔다가 제자리로 */
+.wave {
+  animation: cellOut 0.6s cubic-bezier(0.3, 1.3, 0.5, 1) backwards;
+  animation-delay: calc(var(--d) - 45ms);
+  z-index: 2;
+}
+
+@keyframes cellOut {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  55% {
+    transform: scale(1.16);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+/* 로딩: 전체 칸이 대각선으로 반복해서 올라왔다 내려감 */
+.load {
+  background: var(--bg, #f5f7f6);
+  z-index: 2;
+  /* 💡 속도를 2.6초로 늦추어 더 부드럽고 차분하게 만듦 */
+  animation: cellLift 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--d) + 120ms);
+}
+
+@keyframes cellLift {
+  0%,
+  45%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  20% {
+    /* 💡 크기 확대(1.18 ➔ 1.07)와 그림자를 대폭 줄여서 이질감을 없애고 은은하게 연출 */
+    transform: scale(1.07);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+}
+
+.load.fut {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave,
+  .load {
+    animation: none;
+  }
+}
+
+/* 기록된 날짜 버튼 추가 스타일 */
+.recorded {
+  background-color: rgba(95, 143, 126, 0.08);
+  border-color: var(--accent, #5f8f7e) !important;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .errorBar {
+    animation: none;
+  }
+}
+
+/* 날짜 버튼 기본 */
+.calBtn {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+
+.calBtn:hover:not(.fut):not(.sel) {
+  background: var(--soft, #e4efea);
+}
+
+.calBtn.fut {
+  opacity: 0.28;
+  cursor: default;
+}
+
+/* 오늘: 중립 링 + 굵은 글씨[cite: 1] */
+.calBtn.today {
+  box-shadow: inset 0 0 0 1.5px var(--ink, #1d2623);
+  font-weight: 700;
+}
+
+/* 선택된 날짜: 액센트 배경 채움[cite: 1] */
+.calBtn.sel {
+  background: var(--accent, #5f8f7e);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* 오늘이면서 동시에 선택된 날짜[cite: 1] */
+.calBtn.today.sel {
+  box-shadow:
+    inset 0 0 0 2px var(--accent, #5f8f7e),
+    inset 0 0 0 3.5px rgba(255, 255, 255, 0.9);
+}
+
+.sel .dot {
+  box-shadow: 0 0 0 1.5px var(--accent, #5f8f7e);
+}
+
+.dot.ld {
+  background: var(--sub, #7a8782);
+}
+
+/* 1. 로딩(200ms 초과 시): 도트 자리만 대각선으로 은은하게 숨쉼[cite: 1] */
+.mLoading .dot.ld {
+  animation: breathe 1.8s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 90ms);
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* 2. 도착(로딩이 보였을 때): 칸이 살짝 올라오고 도트가 톡 나타남[cite: 1] */
+.mWave .calBtn:not(.fut) {
+  animation: cellIn 0.4s ease backwards;
+  animation-delay: calc(var(--d) * 40ms);
+}
+
+@keyframes cellIn {
+  from {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+}
+
+.mWave .dot {
+  animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-delay: calc(var(--d) * 40ms + 180ms);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+/* 3. 빠른 도착(200ms 이내): 도트만 부드럽게 페이드인[cite: 1] */
+.mQuick .dot {
+  animation: fd 0.2s ease backwards;
+}
+
+@keyframes fd {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 접근성: 동작 줄이기 설정 대응[cite: 1] */
+@media (prefers-reduced-motion: reduce) {
+  .mLoading .dot.ld,
+  .mWave .calBtn,
+  .mWave .dot,
+  .mQuick .dot {
+    animation: none;
+  }
+}
+
+/* 하단 범례 (Legend) - 데이터가 있을 때 */
+.legend {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  font-size: 11.5px;
+  color: var(--sub, #7a8782);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line, #e3e9e6);
+  transition: opacity 0.2s;
+}
+
+.legend.dim {
+  opacity: 0.4;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* 상태별 도트 클래스 */
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+.dOk {
+  background: var(--ok, #6fae93);
+}
+.dMid {
+  background: var(--mid, #d8b858);
+}
+.dWarn {
+  background: var(--warn, #d98a82);
+}
+
+.calBtn.bg_good {
+  background-color: #dff7e3;
+}
+
+.calBtn.bg_ok2 {
+  background-color: #fff1c2;
+}
+
+.calBtn.bg_bad {
+  background-color: #ffd6d6;
+}
+
+.calBtn.sel {
+  background-color: #4f8cff;
+  color: #fff;
+}
+.good {
+  background-color: color-mix(in srgb, var(--ok, #7fb59d) 28%, transparent);
+}
+
+.ok2 {
+  background-color: color-mix(in srgb, var(--mid, #d8b858) 30%, transparent);
+}
+
+.bad {
+  background-color: color-mix(in srgb, var(--warn, #d98a82) 30%, transparent);
+}

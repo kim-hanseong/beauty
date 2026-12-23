@@ -1,0 +1,341 @@
+.wrapper {
+  --bg: #121816;
+  --card: #1b2320;
+  --ink: #eef2f0;
+  --sub: #8f9d97;
+  --line: #2a3430;
+  --accent: #86b8a5;
+  --soft: #25332e;
+  --ok: #4f8f75;
+  --mid: #b39a45;
+  --warn: #b86f67;
+  --okD: #7fd1ae;
+  --midD: #e0c565;
+  --warnD: #ec9d94;
+
+  position: relative;
+  display: inline-block;
+  font-family: "Noto Sans KR", system-ui, sans-serif;
+}
+
+.triggerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #d1d5db;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.triggerBtn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.triggerBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.triggerOpen {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.triggerActive {
+  background: color-mix(in srgb, var(--accent) 15%, var(--bg));
+  border-color: var(--accent);
+  color: var(--okD);
+  font-weight: 600;
+}
+
+.triggerIcon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.chevron {
+  width: 13px;
+  height: 13px;
+  opacity: 0.7;
+  transition: transform 0.2s ease;
+}
+
+.chevronUp {
+  transform: rotate(180deg);
+}
+
+.popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 50;
+  width: 312px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  color: var(--ink);
+  animation: popFade 0.16s ease-out;
+}
+
+@keyframes popFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sectionTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.sectionBadge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--okD);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.sectionHint {
+  font-size: 11px;
+  color: var(--sub);
+}
+
+/* 수면 구간 2x2 그리드 */
+.bucketGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.bucketBtn {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    transform 0.15s;
+}
+
+.bucketBtn:hover {
+  background: var(--soft);
+}
+
+.bucketBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.bucketLabel {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.bucketSub {
+  font-size: 10.5px;
+  color: var(--sub);
+}
+
+.bucketOk {
+  background: color-mix(in srgb, var(--ok) 22%, var(--bg));
+  border-color: var(--okD);
+}
+
+.bucketOk .bucketLabel,
+.bucketOk .bucketSub {
+  color: var(--okD);
+}
+
+.bucketMid {
+  background: color-mix(in srgb, var(--mid) 22%, var(--bg));
+  border-color: var(--midD);
+}
+
+.bucketMid .bucketLabel,
+.bucketMid .bucketSub {
+  color: var(--midD);
+}
+
+.bucketWarn {
+  background: color-mix(in srgb, var(--warn) 24%, var(--bg));
+  border-color: var(--warnD);
+}
+
+.bucketWarn .bucketLabel,
+.bucketWarn .bucketSub {
+  color: var(--warnD);
+}
+
+.divider {
+  height: 1px;
+  background: var(--line);
+  margin: 14px 0;
+}
+
+/* 3h~10h 시간 눈금 그리드 */
+.hourGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.hourCell {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.hourCell:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.hourCell:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.hourLow {
+  color: var(--warnD);
+}
+
+.hourInRange {
+  background: color-mix(in srgb, var(--ok) 22%, var(--bg));
+  border-color: var(--okD);
+  color: var(--okD);
+}
+
+.hourLow.hourInRange {
+  background: color-mix(in srgb, var(--warn) 24%, var(--bg));
+  border-color: var(--warnD);
+  color: var(--warnD);
+}
+
+.hourEdge {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.resetBtn {
+  all: unset;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--sub);
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.resetBtn:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.resetBtn:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.applyBtn {
+  all: unset;
+  box-sizing: border-box;
+  flex: 1;
+  text-align: center;
+  padding: 9px 14px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.applyBtn:hover {
+  opacity: 0.9;
+}
+
+.applyBtn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .triggerBtn,
+  .chevron,
+  .popover,
+  .bucketBtn,
+  .hourCell,
+  .resetBtn,
+  .applyBtn {
+    transition: none;
+    animation: none;
+  }
+}

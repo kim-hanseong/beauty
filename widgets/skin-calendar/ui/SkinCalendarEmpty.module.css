@@ -1,0 +1,92 @@
+/* 빈 달 및 에러 메시지 공통 바 스타일 */
+.msgBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--sub, #7a8782);
+  justify-content: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--card, #fff);
+  border: 1px solid var(--line, #e3e9e6);
+  margin-top: 14px;
+}
+
+/* 빈 달 안내 바 (아이콘 + 텍스트) */
+.msgBar.empty {
+  justify-content: center;
+}
+
+/* 에러 바 */
+.msgBar.err {
+  justify-content: flex-start;
+  background: rgba(217, 138, 130, 0.12);
+  border-color: rgba(217, 138, 130, 0.3);
+}
+
+.msgBar svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.msgBar.err svg {
+  color: var(--warn-text, #b5544a);
+}
+
+.msgBar.err span {
+  flex: 1;
+}
+
+/* 다시 시도 버튼 */
+.retry {
+  all: unset;
+  cursor: pointer;
+  color: var(--warn-text, #b5544a);
+  font-weight: 700;
+}
+.retry:focus-visible {
+  outline: 2px solid var(--warn-text, #b5544a);
+  outline-offset: 2px;
+}
+
+/* 하단 범례 (Legend) - 데이터가 있을 때 */
+.legend {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  font-size: 11.5px;
+  color: var(--sub, #7a8782);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line, #e3e9e6);
+  transition: opacity 0.2s;
+}
+
+.legend.dim {
+  opacity: 0.4;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* 상태별 도트 클래스 */
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dOk {
+  background: var(--ok, #6fae93);
+}
+.dMid {
+  background: var(--mid, #d8b858);
+}
+.dWarn {
+  background: var(--warn, #d98a82);
+}

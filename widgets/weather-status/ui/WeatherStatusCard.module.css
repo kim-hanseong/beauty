@@ -1,0 +1,112 @@
+/* 카드 전체 컨테이너 */
+.scene {
+  border-radius: 24px;
+  padding: 26px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 16px; /* 캘린더와의 간격 추가 */
+  min-height: 185px;
+  max-height: 300px;
+}
+
+/* 맑음 배경 */
+.sunny {
+  background: var(--sun-bg);
+}
+
+/* 흐림 배경 */
+.cloudy {
+  background: var(--cl-bg);
+}
+
+/* SVG 일러스트 영역 */
+.art {
+  height: 100px;
+  display: flex;
+  align-items: center;
+}
+
+.art svg {
+  height: 100%;
+  width: auto;
+  display: block;
+}
+
+.infoGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 상단 메타 정보 텍스트 (신천동 · 오늘 · ...) */
+.statusBadge {
+  font-size: 13px;
+  color: var(--sub);
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+/* 큰 온도 숫자 */
+.temperature {
+  font-size: 52px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* 날씨/피부 타이틀 ("자외선이 강해요") */
+.recommendTitle {
+  font-size: 14px;
+  color: var(--sub);
+  margin-top: 6px;
+}
+
+/* 팁 흰색 박스 (desc 노출 위치) */
+.tipBox {
+  margin-top: 16px;
+  background: var(--tipbg);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.45;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+.scene {
+  position: relative;
+  overflow: hidden;
+}
+
+.art {
+  position: relative;
+  width: 100%;
+  height: 140px;
+}
+
+.celestial {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  transform: translate(-50%, -50%);
+  transition:
+    left 0.6s ease,
+    top 0.6s ease;
+  pointer-events: none;
+}
+
+.celestial svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cloud {
+  position: relative;
+  z-index: 1;
+  width: 190px;
+  height: 130px;
+}

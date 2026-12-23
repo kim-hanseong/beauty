@@ -1,0 +1,241 @@
+.container {
+  min-width: 430px;
+  min-height: 100vh;
+  background-color: #0d1210;
+  color: #f3f6f4;
+  padding: 20px 16px 32px;
+  box-sizing: border-box;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo",
+    sans-serif;
+}
+
+/* 헤더 */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.monthButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid #26312c;
+  background-color: #17201c;
+  color: #e6ece9;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.monthButton:hover {
+  background-color: #1e2924;
+  border-color: #32403a;
+}
+
+.chevron {
+  color: #9aa8a1;
+  transform: translateY(1px);
+}
+
+/* 아바타 + 로딩 점 */
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.avatarWrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #f6e7cb;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarFallback {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.dotsPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background-color: #17201c;
+  border: 1px solid #232d28;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #394841;
+  animation: dotPulse 1.4s infinite ease-in-out;
+}
+
+.dot1 {
+  animation-delay: 0s;
+}
+
+.dot2 {
+  animation-delay: 0.2s;
+}
+
+.dot3 {
+  background-color: #63c59e;
+  animation-delay: 0.4s;
+}
+
+@keyframes dotPulse {
+  0%,
+  80%,
+  100% {
+    background-color: #394841;
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  40% {
+    background-color: #63c59e;
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* 스켈레톤 카드 리스트 */
+.cardList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skeletonCard {
+  background-color: #161d1a;
+  border: 1px solid #212b26;
+  border-radius: 22px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 시머 공통 */
+.sk {
+  position: relative;
+  overflow: hidden;
+  background-color: #1f2824;
+  border-radius: 8px;
+}
+
+.sk::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.6s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.rowBetween {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.skTitle {
+  width: 72px;
+  height: 22px;
+  border-radius: 999px;
+}
+
+.skMeta {
+  width: 96px;
+  height: 12px;
+  border-radius: 999px;
+}
+
+.skSubtitle {
+  width: 78%;
+  height: 14px;
+  border-radius: 999px;
+}
+
+.boxGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.skBox {
+  height: 46px;
+  border-radius: 12px;
+}
+
+.rowBetweenFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2px;
+}
+
+.skFooterLine {
+  width: 70px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+.skCircle {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+/* 하단 문구 */
+.loadingText {
+  margin: 26px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: #8c9892;
+  letter-spacing: -0.01em;
+}

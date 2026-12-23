@@ -1,0 +1,116 @@
+.card {
+  background: var(--card, #fff);
+  border: 1px solid var(--line, #e3e9e6);
+  border-radius: 20px;
+  padding: 18px 18px 20px;
+  margin-bottom: 12px;
+}
+
+.lb {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink, #1d2623);
+  margin-bottom: 6px;
+}
+
+.gauge {
+  position: relative;
+  margin: 6px auto 0;
+  width: 100%;
+  max-width: 300px;
+  text-align: center;
+}
+
+.gauge svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.track {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke: var(--line, #e3e9e6);
+}
+
+.center {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+/* 폰트/숫자 영역 스켈레톤 */
+.skNum {
+  width: 72px;
+  height: 48px;
+  border-radius: 12px;
+}
+
+/* 상태 텍스트(예: "컨디션이 별로예요") 영역 스켈레톤 */
+.skWord {
+  width: 110px;
+  height: 16px;
+  border-radius: 8px;
+}
+
+.ctrl {
+  margin-top: 18px;
+}
+
+/* 슬라이더 바 영역 스켈레톤 */
+.skRange {
+  width: 100%;
+  height: 24px;
+  border-radius: 8px;
+  margin-bottom: 4px;
+}
+
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+/* 틱 번호들(1~5) 스켈레톤 */
+.skTick {
+  width: 16px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+/* 공통 Shimmer 애니메이션 효과 */
+.sk {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--sk1, #e9eeec) 25%,
+    var(--sk2, #f6f8f7) 50%,
+    var(--sk1, #e9eeec) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk {
+    animation: none;
+  }
+}

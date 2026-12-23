@@ -1,0 +1,313 @@
+.wrap {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* 위치: 화살표 방향의 화면 가장자리 */
+.up {
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  left: 50%;
+  margin-left: calc(var(--size, 84px) / -2);
+}
+.down {
+  bottom: 14px;
+  left: 50%;
+}
+.left {
+  left: 14px;
+  top: 50%;
+}
+.right {
+  right: 14px;
+  top: 50%;
+}
+
+.indicator {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  /* 등장 시작 위치 (화면 바깥쪽) */
+  --fx: 0px;
+
+  --fy: -150px;
+}
+.down .indicator {
+  --fx: 0px;
+  --fy: 150px;
+}
+.left .indicator {
+  --fx: -150px;
+  --fy: 0px;
+}
+.right .indicator {
+  --fx: 150px;
+  --fy: 0px;
+}
+
+.in {
+  animation: popIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.out {
+  animation: popOut 0.4s cubic-bezier(0.55, 0, 1, 0.45) both;
+}
+
+/* 빨간 링 + 캐릭터 */
+.ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4px solid var(--red);
+  background: radial-gradient(circle at 35% 30%, #fff, #f1ece4 70%);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  animation: wobble 0.9s ease-in-out 0.5s 2;
+}
+
+/* 화살표: 바깥쪽을 가리키는 삼각형 (orbit이 방향만큼 회전) */
+.orbit {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--angle));
+}
+.pointer {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  margin-left: -13px;
+  width: 0;
+  height: 0;
+  border-left: 13px solid transparent;
+  border-right: 13px solid transparent;
+  border-bottom: 22px solid var(--red);
+  filter: drop-shadow(0 0 6px rgba(255, 59, 59, 0.6));
+  animation: bob 0.7s ease-in-out infinite;
+}
+
+/* 링에서 퍼지는 파동 */
+.ping,
+.ping2 {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--red);
+  opacity: 0;
+  animation: ping 1s ease-out 0.45s 2;
+}
+.ping2 {
+  animation-delay: 0.75s;
+}
+
+@keyframes popIn {
+  0% {
+    transform: translate(var(--fx), var(--fy)) scale(0.4) rotate(-14deg);
+    opacity: 0;
+  }
+  55% {
+    transform: translate(calc(var(--fx) * -0.08), calc(var(--fy) * -0.08))
+      scale(1.14) rotate(5deg);
+    opacity: 1;
+  }
+  78% {
+    transform: translate(0, 0) scale(0.95) rotate(-2deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+@keyframes popOut {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--fx), var(--fy)) scale(0.5) rotate(8deg);
+    opacity: 0;
+  }
+}
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-6deg) scale(1.04);
+  }
+  75% {
+    transform: rotate(6deg) scale(1.04);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .in,
+  .out,
+  .ring,
+  .pointer,
+  .ping,
+  .ping2 {
+    animation: none;
+  }
+  .in {
+    opacity: 1;
+  }
+}
+.charactor {
+  position: relative;
+  flex-shrink: 0;
+  border: 1px solid var(--sub);
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-block;
+}
+
+/* 비활성: 새 이미지가 위에 완전히 덮인 뒤에야 사라져요 (delay = fade 시간) */
+.charImg {
+  scale: 1.2;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: center 65%;
+  transform: translateY(14px) scale(1.44);
+  opacity: 0;
+  z-index: 0;
+  transition:
+    opacity 0s linear var(--fade-ms, 260ms),
+    transform 0s linear var(--fade-ms, 260ms);
+}
+
+/* 활성: 위에서 페이드인하면서 살짝 커지며 안착 */
+.charImg.active {
+  z-index: 1;
+  opacity: 1;
+  transform: translateY(4px) scale(1.5);
+  transition:
+    opacity var(--fade-ms, 260ms) ease,
+    transform calc(var(--fade-ms, 260ms) * 1.4) cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+/* 안경 전용: 위에서 살짝 내려앉는 느낌 */
+.glass.active {
+  animation: glassDrop calc(var(--fade-ms, 260ms) * 2)
+    cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes glassDrop {
+  0% {
+    transform: translateY(-6px) scale(1.44);
+  }
+  55% {
+    transform: translateY(6px) scale(1.5, 1.46);
+  }
+  100% {
+    transform: translateY(4px) scale(1.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charImg,
+  .charImg.active {
+    transition: none;
+  }
+  .glass.active {
+    animation: none;
+  }
+}
+.charactor {
+  position: relative;
+  flex-shrink: 0;
+  border: 1px solid var(--sub);
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.imageStage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: translateY(0);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* dropDown이 true일 때 원형 프레임 밑으로 완전히 내려감 */
+
+/* 비활성 */
+.charImg {
+  scale: 1.2;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: center 55%;
+  transform: translateY(2px) scale(1.44);
+  opacity: 0;
+  z-index: 0;
+  transition:
+    opacity 0s linear var(--fade-ms, 260ms),
+    transform 0s linear var(--fade-ms, 260ms);
+}
+
+/* 활성: 기존(4px)보다 더 위로 올려 시야에 잘 잡히게 조정 */
+.charImg.active {
+  z-index: 1;
+  opacity: 1;
+  transform: translateY(8px) scale(1.5);
+  transition:
+    opacity var(--fade-ms, 260ms) ease,
+    transform calc(var(--fade-ms, 260ms) * 1.4) cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+/* 안경 전용 */
+.glass.active {
+  animation: glassDrop calc(var(--fade-ms, 260ms) * 2)
+    cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes glassDrop {
+  0% {
+    transform: translateY(-16px) scale(1.44);
+  }
+  55% {
+    transform: translateY(-5px) scale(1.5, 1.46);
+  }
+  100% {
+    transform: translateY(-8px) scale(1.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imageStage,
+  .dropped .imageStage,
+  .charImg,
+  .charImg.active {
+    transition: none;
+  }
+  .glass.active {
+    animation: none;
+  }
+}

@@ -1,0 +1,62 @@
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tipHighlight {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+
+.check input {
+  cursor: default; /* 손가락(pointer)이나 다른 커서 대신 기본 커서 */
+}
+
+.tipBase {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  /* padding-right: 2px; 텍스트 끝과 배경 끝 사이에 살짝 여유 */
+  transition: border-color 0.28s ease;
+}
+
+/* 좌 -> 우로 사선 경계를 그리며 여유 있게 채워지는 배경 */
+.tipHighlight::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  left: -8px;
+  right: -12px; /* 우측도 살짝 여유 */
+  border-radius: 14px;
+  background: var(--soft, #e4efea);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.isChecked .tipBase::before {
+  /* 오른쪽 끝을 114%까지 넉넉히 넘겨 텍스트가 여유롭게 덮이도록 처리 */
+  clip-path: polygon(0 0, 124% 0, 128% 100%, 0 100%);
+}
+
+.tipBase > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tipHighlight {
+  transition: all.3s;
+  border-color: var(--accent, #5f8f7e);
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tipBase,
+  .tipBase::before {
+    transition: none;
+  }
+}

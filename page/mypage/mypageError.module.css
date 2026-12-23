@@ -1,0 +1,96 @@
+.skelBar {
+  height: 24px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.statFoot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #5eead4;
+}
+
+.statErrorBar,
+.toastError {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(248, 113, 113, 0.14);
+  color: #fca5a5;
+  font-size: 13px;
+}
+
+.statErrorBar button,
+.toastError button {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+}
+
+.errSub {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #fca5a5;
+}
+
+.okSub {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.stateCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 24px 0;
+  padding: 32px 20px;
+  border-radius: 20px;
+  text-align: center;
+  background: var(--card);
+}
+
+.kakaoBtn {
+  margin-top: 16px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #fee500;
+  color: #191919;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.linkBtn {
+  color: var(--sub);
+}
+
+.retryBtn {
+  border-radius: 14px;
+  padding: 8px 12px;
+  color: #000;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
